@@ -12,14 +12,27 @@ from flask import (
 )
 import tensorflow as tf
 
+from huggingface_hub import hf_hub_download
+
 # Ensure upload directory creation
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploadimages")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-# Load model and metadata
-MODEL_PATH = os.path.join(BASE_DIR, "models", "plant_disease_recog_model_pwp.keras")
-model = tf.keras.models.load_model(MODEL_PATH)
+# Load model from HuggingFace Hub
+try:
+    print("Downloading model from HuggingFace Hub...")
+    MODEL_PATH = hf_hub_download(
+        repo_id="suyashsahu00/plant-disease-model",
+        filename="plant_disease_recog_model_pwp.keras"
+    )
+    print("Model downloaded successfully!")
+    model = tf.keras.models.load_model(MODEL_PATH)
+except Exception as e:
+    print(f"Error loading model: {e}")
+    # Fallback to local path if running locally and model exists
+    LOCAL_MODEL_PATH = os.path.join(BASE_DIR, "models", "plant_disease_recog_model_pwp.keras")
+    model = tf.keras.models.load_model(LOCAL_MODEL_PATH)
 
 LABELS = [
     "Apple___Apple_scab",
