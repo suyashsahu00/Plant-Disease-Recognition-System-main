@@ -1,0 +1,113 @@
+# ═══════════════════════════════════════════
+# Environment & Secrets
+# ═══════════════════════════════════════════
+.env
+.env.local
+.env.production
+*.env
+secrets.json
+config.secret.yml
+api_keys.txt
+
+# ═══════════════════════════════════════════
+# Python
+# ═══════════════════════════════════════════
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg
+.eggs/
+
+# ═══════════════════════════════════════════
+# ML / AI Model Files
+# Upload to HuggingFace Hub instead
+# ═══════════════════════════════════════════
+*.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.bin
+*.pkl
+*.joblib
+*.safetensors
+saved_model/
+checkpoints/
+
+# ═══════════════════════════════════════════
+# Jupyter Notebooks
+# ═══════════════════════════════════════════
+.ipynb_checkpoints/
+
+# ═══════════════════════════════════════════
+# Uploaded / Temporary Images
+# ═══════════════════════════════════════════
+# Keep root uploadimages/ for sample test images
+uploadimages/temp_*
+Main/uploadimages/
+
+# ═══════════════════════════════════════════
+# Large Files (Presentations, Reports, PDFs)
+# ═══════════════════════════════════════════
+*.pptx
+*.pptx.pptx
+*.pdf
+!docs/*.pdf
+
+# Duplicate static assets inside models/
+Main/models/static/
+
+# Stock images in templates (not needed in repo)
+Main/templates/*.jpg
+
+# ═══════════════════════════════════════════
+# Data
+# ═══════════════════════════════════════════
+data/raw/
+data/processed/
+*.tar.gz
+
+# ═══════════════════════════════════════════
+# Logs & Outputs
+# ═══════════════════════════════════════════
+*.log
+logs/
+output/
+results/
+runs/
+wandb/
+mlruns/
+
+# ═══════════════════════════════════════════
+# IDE & Editor
+# ═══════════════════════════════════════════
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.hintrc
+
+# ═══════════════════════════════════════════
+# OS Files
+# ═══════════════════════════════════════════
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ═══════════════════════════════════════════
+# Docker (keep Dockerfile itself)
+# ═══════════════════════════════════════════
+*.dockerignore
